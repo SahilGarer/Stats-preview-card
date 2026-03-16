@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lexend+Deca:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --BGCOLORBODY: hsl(233, 47%, 7%);
+    --BGCOLORMAIN: hsl(244, 37%, 16%);
+    --TEXTCOLOR: hsl(0, 0%, 100%);
+    --INSIGHTCOLOR: hsl(277, 64%, 61%);
+    --TEXTCOLORPARA: hsla(0, 0%, 100%, 0.75);
+    --TEXTCOLORSTATSTITLE: hsla(0, 0%, 100%, 0.6);
+    --IMAGECOLOR: hsl(277, 64%, 61%);
+    --FFMAIN: "Inter", sans-serif;
+    --FSPARA: clamp(0.5rem, 3vw, 0.9rem);
+    --FFSTATS: "Lexend Deca", sans-serif;
+    --MARGINMAIN: 1em auto;
+    --MARGINTEXT: 1.5em;
+    --FWHEADING: 600;
+    --FSHEADING: clamp(1.2rem, 4vw, 1.9rem);
+    --FWSTATS: 400;
+    --BODYMINHEIGHT: 100vh;
+    --MARGINSTATS: 1rem 1rem 0 1rem;
+    --MARGINSTATSTITLE: 0 0 1rem 0;
+
+    /* FOR DESKTOP */
+
+}
+
+body {
+    background-color: var(--BGCOLORBODY);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: var(--BODYMINHEIGHT);
+    height: 100%;
+}
+
+.main {
+    display: flex;
+    max-width: 375px;
+    width: 100%;
+    margin: var(--MARGINMAIN);
+    flex-flow: column nowrap;
+    background-color: var(--BGCOLORMAIN);
+    border-radius: 10px;
+}
+
+.imagefordesktop {
+    display: none;
+}
+
+.imageformobile {
+    max-width: 375px;
+    width: 100%;
+    border-radius: 10px 10px 0 0;
+    position: relative;
+    display: block;
+}
+.imagewrapper {
+    max-width: 375px;
+    width: 100%;
+    position: relative;
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
+}
+
+.imagewrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: hsl(277, 64%, 61%);
+    mix-blend-mode: multiply;
+}
+
+.heading {
+    color: var(--TEXTCOLOR);
+    margin: var(--MARGINTEXT);
+    font-family: var(--FFMAIN);
+    font-weight: var(--FWHEADING);
+    font-size: var(--FSHEADING);
+}
+
+.insights {
+    color: var(--INSIGHTCOLOR);
+
+}
+
+.paragraph {
+    color: var(--TEXTCOLORPARA);
+    margin: var(--MARGINTEXT);
+    font-family: var(--FFMAIN);
+    font-size: var(--FSPARA);
+}
+
+.stats {
+    color: var(--TEXTCOLOR);
+    margin: var(--MARGINSTATS);
+    font-family: var(--FFSTATS);
+}
+
+.stats-title {
+    color: var(--TEXTCOLORSTATSTITLE);
+    margin: var(--MARGINSTATSTITLE);
+    font-family: var(--FFSTATS);
+    font-size: var(--FSPARA);
+    font-weight: var(--FWSTATS)
+}
+
+.heading,
+.paragraph,
+.stats,
+.stats-title {
+    text-align: center;
+}
+
+@media screen and (min-width:768px) {
+    .main {
+        display: flex;
+        flex-flow: row-reverse nowrap;
+        max-width: 800px;
+        width: 100%;
+    }
+
+    .imageformobile {
+        display: none;
+    }
+    .imagewrapper img{
+        width: 100%;
+        height: auto;
+    }
+    .imagefordesktop {
+        display: flex;
+        width: 350px;
+        border-radius: 0 10px 10px 0;
+    }
+
+    .section {
+        width: auto;
+        margin-right: 3rem;
+        padding: 1em;
+    }
+
+    .stats-section {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        margin-top: 3em;
+    }
+
+    .stats {
+        margin: auto;
+    }
+
+    .heading,
+    .paragraph,
+    .stats,
+    .stats-title {
+        text-align: left;
+    }
+
+    .heading {
+        margin: 1rem;
+    }
+}
